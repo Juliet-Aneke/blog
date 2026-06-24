@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ============================================ -->
+    <!-- META TAGS: Tell the browser how to behave   -->
+    <!-- ============================================ -->
+    <meta charset="UTF-8">
+    <!-- Makes the site responsive on mobile phones -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The title that appears in the browser tab -->
+    <title>AFRICAN GIST | Mary Anderson's Blog</title>
+    <!-- Description for Google search results -->
+    <meta name="description" content="African Gist - Latest entertainment news, celebrity gossip, and viral stories from across Africa. By Mary Anderson.">
+
+    <!-- ============================================ -->
+    <!-- TAILWIND CSS: Utility-first CSS framework   -->
+    <!-- We use the CDN version so you don't need    -->
+    <!-- to install anything. In production, you'd  -->
+    <!-- install via npm: npm install -D tailwindcss -->
+    <!-- ============================================ -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ============================================ -->
+    <!-- GOOGLE FONTS: Using Inter (modern & clean)  -->
+    <!-- and Playfair Display (elegant for headings) -->
+    <!-- ============================================ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ============================================ -->
+    <!-- TAILWIND CONFIG: Customize default settings -->
+    <!-- ============================================ -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // Custom fonts from Google Fonts above
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif'],
+                    },
+                    // Custom colors inspired by Yabaleftonline's navy + African warmth
+                    colors: {
+                        'gist-navy': '#0f172a',      // Deep navy header/footer
+                        'gist-navy-light': '#1e293b', // Slightly lighter navy
+                        'gist-gold': '#f59e0b',     // African gold accent
+                        'gist-gold-dark': '#d97706', // Darker gold for hover
+                        'gist-cream': '#fef3c7',    // Warm cream background
+                        'gist-red': '#dc2626',      // Breaking news red
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ============================================ -->
+    <!-- CUSTOM STYLES: For things Tailwind can't do  -->
+    <!-- easily with utilities alone                   -->
+    <!-- ============================================ -->
+    <style>
+        /* Smooth scrolling when clicking nav links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar for webkit browsers (Chrome, Safari) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Loading spinner animation */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        /* Fade-in animation for new posts as you scroll */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        /* Hero image overlay gradient */
+        .hero-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(15, 23, 42, 0.3) 0%,
+                rgba(15, 23, 42, 0.7) 60%,
+                rgba(15, 23, 42, 0.95) 100%
+            );
+        }
+
+        /* Card hover lift effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Image zoom on hover */
+        .img-zoom {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom:hover {
+            transform: scale(1.05);
+        }
+
+        /* Sticky navigation shadow when scrolled */
+        .nav-scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Date badge pulse animation for attention */
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+        }
+        .date-pulse {
+            animation: pulse-gold 2s ease-in-out infinite;
+        }
+    </style>
+<base target="_blank">
+</head>
+
+<!-- ============================================ -->
+<!-- BODY: Everything visible on the page          -->
+<!-- bg-slate-50 = very light gray background     -->
+<!-- ============================================ -->
+<body class="bg-slate-50 font-sans text-slate-800 antialiased">
+
+    <!-- ============================================ -->
+    <!-- BOLD DATE DISPLAY: Prominently at the top    -->
+    <!-- This shows the current edition date boldly  -->
+    <!-- ============================================ -->
+    <div class="bg-gradient-to-r from-gist-navy via-gist-navy-light to-gist-navy py-4 border-b-4 border-gist-gold">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <!-- Date label -->
+            <p class="text-gist-gold text-xs font-bold uppercase tracking-[0.3em] mb-1">Today's Edition</p>
+            <!-- The bold date itself -->
+            <h1 class="text-white font-serif font-black text-3xl md:text-5xl lg:text-6xl tracking-tight date-pulse inline-block px-6 py-2 rounded-xl">
+                Tuesday, June 23, 2026
+            </h1>
+            <!-- Day indicator -->
+            <p class="text-gray-400 text-sm mt-2 font-medium">Vol. 1 &bull; Issue 47 &bull; Lagos, Nigeria</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- TOP BAR: Breaking news ticker (like Yabaleft) -->
+    <!-- ============================================ -->
+    <div class="bg-gist-red text-white py-2 px-4 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center gap-4">
+            <!-- Breaking label -->
+            <span class="bg-white text-gist-red font-bold text-xs px-2 py-1 rounded uppercase tracking-wider shrink-0">
+                Breaking
+            </span>
+            <!-- Scrolling text container -->
+            <div class="overflow-hidden flex-1">
+                <p class="text-sm font-medium truncate">
+                    🔥 Wizkid announces new album "Morayo" dropping this Friday! | 
+                    Burna Boy sells out London Stadium for third time | 
+                    Genevieve Nnaji returns to Instagram after 2-year hiatus | 
+                    Davido and Chioma welcome twins in Atlanta
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BAR: Sticky top bar              -->
+    <!-- sticky = stays at top when you scroll down   -->
+    <!-- z-50 = stays above other content             -->
+    <!-- ============================================ -->
+    <nav id="navbar" class="sticky top-0 z-50 bg-gist-navy transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+
+                <!-- LOGO: Left side -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <!-- Logo icon: African continent shape concept -->
+                    <div class="w-10 h-10 bg-gist-gold rounded-lg flex items-center justify-center group-hover:bg-gist-gold-dark transition-colors">
+                        <span class="text-gist-navy font-black text-xl">A</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-serif font-black text-xl tracking-tight">AFRICAN</span>
+                        <span class="text-gist-gold font-bold text-sm -mt-1 tracking-widest">GIST</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP MENU: Hidden on mobile, shown on md+ screens -->
+                <div class="hidden md:flex items-center gap-1">
+                    <!-- Each nav link has hover effects -->
+                    <a href="#hero" class="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                    <a href="#entertainment" class="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">Entertainment</a>
+                    <a href="#viral" class="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">Viral</a>
+                    <a href="#news" class="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">News</a>
+                    <a href="#about" class="text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                </div>
+
+                <!-- RIGHT SIDE: Search + Mobile menu button -->
+                <div class="flex items-center gap-3">
+                    <!-- Search icon button -->
+                    <button class="text-gray-300 hover:text-white p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="Search">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- MOBILE MENU BUTTON: Only visible on small screens -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU: Hidden by default, toggled with JS -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gist-navy-light border-t border-white/10">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#hero" class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#entertainment" class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-base font-medium">Entertainment</a>
+                <a href="#viral" class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-base font-medium">Viral</a>
+                <a href="#news" class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-base font-medium">News</a>
+                <a href="#about" class="block text-gray-300 hover:text-white hover:bg-white/10 px-3 py-2 rounded-md text-base font-medium">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO SECTION: Your face + blog intro         -->
+    <!-- min-h-[70vh] = at least 70% of screen height -->
+    <!-- relative = allows absolute positioning inside -->
+    <!-- ============================================ -->
+    <section id="hero" class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <!-- Background image: Using a placeholder. In production, replace with your actual photo -->
+        <!-- The style attribute sets a background image. Replace URL with your photo path -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" 
+             style="background-image: url(./mary.jpg);">
+        </div>
+
+        <!-- Dark overlay so white text is readable -->
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <!-- HERO CONTENT: Centered text -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+
+            <!-- YOUR PROFILE IMAGE: Circular with border -->
+            <!-- w-32 h-32 = 128px circle. md:w-40 = bigger on desktop -->
+            <!-- border-4 = thick border, border-gist-gold = gold color -->
+            <!-- shadow-2xl = deep shadow for depth -->
+            <div class="mx-auto w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-gist-gold shadow-2xl mb-6">
+                <!-- NOTE: Replace this src with your actual photo file path -->
+                <!-- Example: src="mary.jpg" or src="./images/mary.jpg" -->
+                <img src="./mary.jpg" 
+                     alt="Mary Anderson - African Gist Founder" 
+                     class="w-full h-full object-cover">
+            </div>
+
+            <!-- Blog name with decorative elements -->
+            <h1 class="font-serif font-black text-4xl md:text-6xl lg:text-7xl text-white mb-4 leading-tight">
+                AFRICAN <span class="text-gist-gold">GIST</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-lg md:text-xl text-gray-300 mb-2 font-medium">
+                Your Daily Dose of African Entertainment
+            </p>
+
+            <!-- Author credit -->
+            <p class="text-gist-gold font-semibold text-sm md:text-base uppercase tracking-widest mb-8">
+                Curated by Mary Anderson
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#latest" class="bg-gist-gold hover:bg-gist-gold-dark text-gist-navy font-bold px-8 py-3 rounded-full transition-colors shadow-lg hover:shadow-xl">
+                    Start Reading
+                </a>
+                <a href="#about" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-3 rounded-full backdrop-blur-sm transition-colors border border-white/30">
+                    About Mary
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CATEGORY PILLS: Quick navigation chips        -->
+    <!-- ============================================ -->
+    <section class="bg-white border-b border-slate-200 py-4 sticky top-16 z-40">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                <button class="category-pill active bg-gist-navy text-white px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="all">
+                    All Stories
+                </button>
+                <button class="category-pill bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="entertainment">
+                    🎬 Entertainment
+                </button>
+                <button class="category-pill bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="viral">
+                    🔥 Viral
+                </button>
+                <button class="category-pill bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="news">
+                    📰 News
+                </button>
+                <button class="category-pill bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="music">
+                    🎵 Music
+                </button>
+                <button class="category-pill bg-slate-100 text-slate-600 hover:bg-slate-200 px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors" data-category="fashion">
+                    👗 Fashion
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT: Blog posts grid                -->
+    <!-- ============================================ -->
+    <main id="latest" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Section header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-gist-navy">Latest Stories</h2>
+                <p class="text-slate-500 mt-1">Fresh gists from across the continent</p>
+            </div>
+            <!-- View toggle (grid/list) - decorative for now -->
+            <div class="hidden sm:flex gap-2">
+                <button class="p-2 rounded-lg bg-gist-navy text-white" aria-label="Grid view">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </button>
+                <button class="p-2 rounded-lg bg-slate-100 text-slate-400 hover:text-slate-600" aria-label="List view">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- BLOG POSTS GRID -->
+        <!-- grid-cols-1 = 1 column on mobile -->
+        <!-- md:grid-cols-2 = 2 columns on tablet -->
+        <!-- lg:grid-cols-3 = 3 columns on desktop -->
+        <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+            <!-- ===== POST CARD 1 ===== -->
+            <!-- data-category is used by JavaScript for filtering -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="entertainment">
+                <!-- Image container with overflow hidden for zoom effect -->
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=450&fit=crop" 
+                         alt="Nigerian concert crowd" 
+                         class="img-zoom w-full h-full object-cover">
+                    <!-- Category badge overlaid on image -->
+                    <span class="absolute top-4 left-4 bg-gist-gold text-gist-navy text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Entertainment
+                    </span>
+                    <!-- Time badge -->
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        2 hours ago
+                    </span>
+                </div>
+                <!-- Card content -->
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        Wizkid Announces "Morayo" Album: Everything We Know About the Release
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        The Starboy CEO took to Instagram to reveal the tracklist featuring Burna Boy, Tems, and Jazzy. Fans are already calling it the album of the year...
+                    </p>
+                    <!-- Card footer: author + read time -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">5 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== POST CARD 2 ===== -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="viral">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=450&fit=crop" 
+                         alt="Friends laughing" 
+                         class="img-zoom w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-gist-red text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Viral
+                    </span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        4 hours ago
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        This Video of a Ghanaian Grandma Dancing to Asake's "Lonely At The Top" Has the Internet in Tears
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        The 78-year-old grandmother went viral on TikTok after her grandson posted her energetic dance moves. Over 2 million views in 24 hours...
+                    </p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">3 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== POST CARD 3 ===== -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="news">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed0a6be0?w=600&h=450&fit=crop" 
+                         alt="African city skyline" 
+                         class="img-zoom w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        News
+                    </span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        6 hours ago
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        Nigerian Film Industry Hits ₦5 Billion Revenue Mark in First Half of 2026
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        Nollywood continues its global expansion with record-breaking box office numbers. Streaming platforms report 40% increase in African content consumption...
+                    </p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=crop" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">7 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== POST CARD 4 ===== -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="music">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=450&fit=crop" 
+                         alt="Musician performing" 
+                         class="img-zoom w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Music
+                    </span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        8 hours ago
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        Tems Becomes First African Artist to Headline Coachella Main Stage
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        The Nigerian superstar made history with a stunning 90-minute set featuring surprise appearances from Drake and Burna Boy. Social media is still buzzing...
+                    </p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">4 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== POST CARD 5 ===== -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="fashion">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=450&fit=crop" 
+                         alt="African fashion" 
+                         class="img-zoom w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Fashion
+                    </span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        12 hours ago
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        Lagos Fashion Week 2026: 10 Designers Redefining African Luxury
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        From Deola Sagoe to emerging talents, this year's runway showcased bold Ankara prints meets haute couture. International buyers are taking notice...
+                    </p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">6 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== POST CARD 6 ===== -->
+            <article class="post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100" data-category="entertainment">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=450&fit=crop" 
+                         alt="Movie premiere" 
+                         class="img-zoom w-full h-full object-cover">
+                    <span class="absolute top-4 left-4 bg-gist-gold text-gist-navy text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Entertainment
+                    </span>
+                    <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                        1 day ago
+                    </span>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                        "Anikulapo: Rise of the Spectre" Breaks Netflix Africa Streaming Record
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-3">
+                        Kunle Afolayan's sequel has become the most-watched African film on Netflix globally within its first week. Critics praise the storytelling and cinematography...
+                    </p>
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                 alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                            <span class="text-xs text-slate-500">Mary Anderson</span>
+                        </div>
+                        <span class="text-xs text-slate-400">5 min read</span>
+                    </div>
+                </div>
+            </article>
+
+        </div><!-- End of initial posts grid -->
+
+        <!-- ============================================ -->
+        <!-- INFINITE SCROLL LOADER: Shows when loading   -->
+        <!-- more posts as user scrolls to bottom         -->
+        <!-- ============================================ -->
+        <div id="load-more-trigger" class="flex flex-col items-center justify-center py-12">
+            <div class="spinner w-8 h-8 border-4 border-gist-gold border-t-transparent rounded-full mb-3"></div>
+            <p class="text-slate-400 text-sm font-medium">Loading more gists...</p>
+        </div>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- ABOUT MARY SECTION: Your personal brand      -->
+    <!-- ============================================ -->
+    <section id="about" class="bg-gist-navy py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left: Image -->
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gist-gold/20 rounded-3xl transform rotate-3"></div>
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/5] max-w-md mx-auto">
+                        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&h=625&fit=crop&crop=face" 
+                             alt="Mary Anderson" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <!-- Right: Bio -->
+                <div class="text-white">
+                    <span class="text-gist-gold font-semibold text-sm uppercase tracking-widest mb-2 block">About the Editor</span>
+                    <h2 class="font-serif font-bold text-3xl md:text-4xl mb-6">Mary Anderson</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        Hey there! I'm Mary, a passionate storyteller with a love for all things African entertainment. 
+                        African Gist is my digital corner where I share the hottest celebrity news, viral moments, 
+                        and cultural highlights from across our beautiful continent.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                        From Lagos to Accra, Nairobi to Johannesburg — if it's trending in African pop culture, 
+                        you'll find it here first. Join thousands of readers who start their day with African Gist.
+                    </p>
+                    <!-- Social links -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gist-gold flex items-center justify-center transition-colors" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gist-gold flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gist-gold flex items-center justify-center transition-colors" aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- NEWSLETTER SECTION: Email signup             -->
+    <!-- ============================================ -->
+    <section class="bg-gist-gold py-16">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            <h2 class="font-serif font-bold text-3xl md:text-4xl text-gist-navy mb-4">Never Miss a Gist!</h2>
+            <p class="text-gist-navy/80 text-lg mb-8">Get the hottest African entertainment stories delivered straight to your inbox every morning.</p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Thanks for subscribing! (This is a demo)');">
+                <input type="email" placeholder="Enter your email" required
+                       class="flex-1 px-5 py-3 rounded-full border-2 border-gist-navy/20 focus:border-gist-navy focus:outline-none text-gist-navy placeholder-gist-navy/50">
+                <button type="submit" class="bg-gist-navy hover:bg-gist-navy-light text-white font-bold px-8 py-3 rounded-full transition-colors shadow-lg">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER: Site links and copyright             -->
+    <!-- ============================================ -->
+    <footer class="bg-gist-navy-light text-gray-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand column -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gist-gold rounded-lg flex items-center justify-center">
+                            <span class="text-gist-navy font-black text-sm">A</span>
+                        </div>
+                        <span class="text-white font-serif font-bold text-lg">AFRICAN GIST</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Your trusted source for African entertainment news, celebrity gossip, and viral stories.</p>
+                </div>
+                <!-- Quick links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Entertainment</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Viral News</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Music</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Fashion</a></li>
+                    </ul>
+                </div>
+                <!-- Company -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-gist-gold transition-colors">About Mary</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Advertise</a></li>
+                        <li><a href="#" class="hover:text-gist-gold transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>hello@africangist.com</li>
+                        <li>Lagos, Nigeria</li>
+                        <li class="pt-2">
+                            <span class="text-gist-gold font-semibold">Editor:</span> Mary Anderson
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Copyright bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm">&copy; 2026 African Gist. All rights reserved.</p>
+                <p class="text-sm">Made with ❤️ by Mary Anderson</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- JAVASCRIPT: Makes the page interactive       -->
+    <!-- ============================================ -->
+    <script>
+        // ============================================
+        // 1. MOBILE MENU TOGGLE
+        // When you click the hamburger icon, show/hide
+        // the mobile navigation menu
+        // ============================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            // toggle = if hidden show it, if shown hide it
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ============================================
+        // 2. NAVBAR SCROLL EFFECT
+        // When you scroll down, add a shadow to the nav
+        // ============================================
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // ============================================
+        // 3. CATEGORY FILTERING
+        // Click a category pill to filter posts
+        // ============================================
+        const categoryPills = document.querySelectorAll('.category-pill');
+        const postCards = document.querySelectorAll('.post-card');
+
+        categoryPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                // Remove active class from all pills
+                categoryPills.forEach(p => {
+                    p.classList.remove('bg-gist-navy', 'text-white');
+                    p.classList.add('bg-slate-100', 'text-slate-600');
+                });
+                // Add active class to clicked pill
+                pill.classList.remove('bg-slate-100', 'text-slate-600');
+                pill.classList.add('bg-gist-navy', 'text-white');
+
+                // Filter posts
+                const category = pill.dataset.category;
+
+                postCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        // Add animation class
+                        card.classList.add('fade-in-up');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // 4. INFINITE SCROLL SIMULATION
+        // When you scroll near the bottom, "load" more
+        // posts. In a real app, this would fetch from
+        // a database or API.
+        // ============================================
+        const loadMoreTrigger = document.getElementById('load-more-trigger');
+        const postsContainer = document.getElementById('posts-container');
+        let isLoading = false;
+        let loadCount = 0;
+        const maxLoads = 3; // Limit demo loads
+
+        // Sample post data for "infinite" loading
+        const morePosts = [
+            {
+                category: 'entertainment',
+                catLabel: 'Entertainment',
+                catColor: 'bg-gist-gold text-gist-navy',
+                image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=450&fit=crop',
+                title: 'Davido and Chioma Celebrate 5th Wedding Anniversary in Paris',
+                excerpt: 'The power couple shared romantic photos from their getaway in the city of love, giving fans major relationship goals...',
+                time: '2 days ago',
+                readTime: '4 min read'
+            },
+            {
+                category: 'viral',
+                catLabel: 'Viral',
+                catColor: 'bg-gist-red text-white',
+                image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=450&fit=crop',
+                title: 'South African Student Builds Solar-Powered Car from Scrap Metal',
+                excerpt: '17-year-old Thabo Mokoena from Soweto has gone viral after creating a functioning electric vehicle from recycled materials...',
+                time: '2 days ago',
+                readTime: '6 min read'
+            },
+            {
+                category: 'music',
+                catLabel: 'Music',
+                catColor: 'bg-purple-600 text-white',
+                image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=450&fit=crop',
+                title: 'Burna Boy Announces "Love, Damini" World Tour Dates for Africa',
+                excerpt: 'The African Giant will perform in Lagos, Accra, Nairobi, and Johannesburg. Tickets go on sale next Monday...',
+                time: '3 days ago',
+                readTime: '3 min read'
+            },
+            {
+                category: 'news',
+                catLabel: 'News',
+                catColor: 'bg-blue-600 text-white',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=450&fit=crop',
+                title: 'African Streaming Platforms See 200% Growth in 2026',
+                excerpt: 'Local platforms like Boomplay, Audiomack Africa, and Showmax are giving Spotify and Netflix a run for their money...',
+                time: '3 days ago',
+                readTime: '8 min read'
+            },
+            {
+                category: 'fashion',
+                catLabel: 'Fashion',
+                catColor: 'bg-pink-600 text-white',
+                image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&h=450&fit=crop',
+                title: 'Rihanna Spotted Wearing Nigerian Designer Mai Atafo in Barbados',
+                excerpt: 'The billionaire singer and Fenty founder turned heads in a custom Ankara-inspired gown at a family event...',
+                time: '4 days ago',
+                readTime: '4 min read'
+            },
+            {
+                category: 'entertainment',
+                catLabel: 'Entertainment',
+                catColor: 'bg-gist-gold text-gist-navy',
+                image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=450&fit=crop',
+                title: 'Netflix Greenlights 10 New African Original Series for 2027',
+                excerpt: 'From Nigerian thrillers to Kenyan documentaries, the streaming giant doubles down on its African content strategy...',
+                time: '4 days ago',
+                readTime: '5 min read'
+            }
+        ];
+
+        // Intersection Observer watches for the loader element
+        // entering the viewport (bottom of screen)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isLoading && loadCount < maxLoads) {
+                    loadMorePosts();
+                }
+            });
+        }, { rootMargin: '100px' });
+
+        observer.observe(loadMoreTrigger);
+
+        function loadMorePosts() {
+            isLoading = true;
+            loadMoreTrigger.style.display = 'flex';
+
+            // Simulate network delay (1.5 seconds)
+            setTimeout(() => {
+                // Create 3 new post cards
+                const postsToAdd = morePosts.slice(0, 3);
+
+                postsToAdd.forEach((post, index) => {
+                    const article = document.createElement('article');
+                    article.className = 'post-card card-hover bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 fade-in-up';
+                    article.dataset.category = post.category;
+                    article.style.animationDelay = `${index * 0.1}s`;
+
+                    article.innerHTML = `
+                        <div class="relative overflow-hidden aspect-[4/3]">
+                            <img src="${post.image}" alt="${post.title}" class="img-zoom w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 ${post.catColor} text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                ${post.catLabel}
+                            </span>
+                            <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-md">
+                                ${post.time}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-gist-navy mb-2 line-clamp-2 hover:text-gist-gold-dark transition-colors cursor-pointer">
+                                ${post.title}
+                            </h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-3">${post.excerpt}</p>
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=40&h=40&fit=crop&crop=face" 
+                                         alt="Mary" class="w-6 h-6 rounded-full object-cover">
+                                    <span class="text-xs text-slate-500">Mary Anderson</span>
+                                </div>
+                                <span class="text-xs text-slate-400">${post.readTime}</span>
+                            </div>
+                        </div>
+                    `;
+
+                    postsContainer.appendChild(article);
+                });
+
+                // Rotate the array for next load
+                morePosts.push(...morePosts.splice(0, 3));
+
+                loadCount++;
+                isLoading = false;
+
+                // Hide loader if we've loaded max times
+                if (loadCount >= maxLoads) {
+                    loadMoreTrigger.innerHTML = '<p class="text-slate-400 text-sm font-medium">You're all caught up! ✨</p>';
+                }
+            }, 1500);
+        }
+
+        // ============================================
+        // 5. SMOOTH REVEAL ON SCROLL
+        // Posts fade in as you scroll down the page
+        // ============================================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all post cards for scroll reveal
+        document.querySelectorAll('.post-card').forEach(card => {
+            revealObserver.observe(card);
+        });
+
+        // ============================================
+        // 6. ACTIVE NAV LINK HIGHLIGHTING
+        // Highlights the nav link matching current section
+        // ============================================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-white', 'bg-white/10');
+                link.classList.add('text-gray-300');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-gray-300');
+                    link.classList.add('text-white', 'bg-white/10');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

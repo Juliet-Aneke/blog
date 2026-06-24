@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFRICAN GIST · scroll blog</title>
+  <!-- Tailwind via CDN + custom style -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- YabaLeftOnline inspired extras + mentor notes ----- */
+    body {
+      background-color: #f5f3f0;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+    .infinite-feed {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f7f4 100%);
+    }
+    .hero-card {
+      background: #0b1a2b;
+      background-image: radial-gradient(circle at 20% 30%, #1d3b5a 0%, #07111e 90%);
+    }
+    .gist-card {
+      transition: all 0.15s ease;
+      border-left: 4px solid #d4a373;
+    }
+    .gist-card:hover {
+      transform: scale(1.003);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+      border-left-color: #b8863f;
+    }
+    .headline-xl {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .byline {
+      color: #7b6b5c;
+      font-size: 0.9rem;
+    }
+    .reaction-bar i {
+      color: #6b5a4a;
+      transition: 0.2s;
+      cursor: default;
+    }
+    .reaction-bar i:hover {
+      color: #b45f2b;
+    }
+    /* profile picture – Mary Anderson */
+    .profile-pic {
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 3px solid #f6c58a;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      background: #e5d9cc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: #3a2c1e;
+      background: #dacfbf;
+      background-image: linear-gradient(135deg, #d6c5b2, #c7b5a0);
+    }
+    /* date badge – bold & prominent */
+    .date-badge {
+      background: rgba(255, 215, 140, 0.15);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 215, 140, 0.3);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #e0d6ca; }
+    ::-webkit-scrollbar-thumb { background: #b48b5a; border-radius: 12px; }
+    @media (max-width: 640px) {
+      .hero-card { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 infinite-feed">
+
+    <!-- ========== BOLD DATE – Tuesday, June 23rd 2026 ========== -->
+    <div class="flex justify-center mb-5">
+      <div class="date-badge inline-flex items-center gap-3 text-white bg-white/10 backdrop-blur-sm px-6 py-2.5 rounded-full text-sm sm:text-base font-bold tracking-wide border border-white/20 shadow-lg">
+        <i class="fas fa-calendar-alt text-amber-300 text-lg"></i>
+        <span class="text-amber-100">Tuesday, June 23<sup>rd</sup> 2026</span>
+        <i class="fas fa-chevron-right text-amber-300/60 text-xs"></i>
+        <span class="text-amber-200/80 font-normal text-xs sm:text-sm hidden sm:inline">· African Gist</span>
+      </div>
+    </div>
+
+    <!-- ========== HERO SECTION (Mary's face + blog name) ========== -->
+    <section class="hero-card rounded-3xl shadow-2xl p-6 sm:p-8 mb-8 text-white relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-48 h-48 bg-yellow-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+      
+      <div class="flex flex-col sm:flex-row items-center gap-6 relative z-10">
+        <!-- Profile photo – Mary Anderson (imposed) -->
+        <div class="profile-pic flex-shrink-0">
+          <img 
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23b3957a'/%3E%3Ccircle cx='50' cy='35' r='18' fill='%23e8d5b0'/%3E%3Ccircle cx='38' cy='30' r='4' fill='%233d2b1a'/%3E%3Ccircle cx='62' cy='30' r='4' fill='%233d2b1a'/%3E%3Cpath d='M35 55 Q50 70 65 55' stroke='%233d2b1a' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+            alt="Mary Anderson – African Gist"
+            class="w-full h-full rounded-full object-cover"
+            id="maryPhoto"
+          />
+          <!-- replace src with your real photo path if needed -->
+        </div>
+        
+        <div class="text-center sm:text-left">
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight drop-shadow-md">
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-yellow-200 to-amber-300">AFRICAN</span>
+            <span class="text-white"> GIST</span>
+          </h1>
+          <p class="text-amber-100/80 text-sm sm:text-base mt-1 max-w-md font-light">
+            <i class="fas fa-map-pin mr-1"></i> Lagos · Nairobi · Accra · Jozi
+          </p>
+          <div class="flex flex-wrap items-center gap-3 mt-3 text-sm">
+            <span class="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
+              <i class="fas fa-user-edit text-amber-300"></i> Mary Anderson
+            </span>
+            <span class="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full flex items-center gap-1">
+              <i class="fas fa-newspaper text-amber-300"></i> 60+ gists
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-4 text-amber-200/70 text-sm border-t border-white/10 pt-3 flex flex-wrap justify-between items-center">
+        <span><i class="fas fa-graduation-cap mr-1"></i> your mentor · Mary </span>
+        <span class="hidden sm:inline"><i class="fas fa-arrow-down animate-bounce mr-1"></i> scroll for gists</span>
+        <span class="sm:hidden"><i class="fas fa-chevron-down"></i></span>
+      </div>
+    </section>
+
+    <!-- ========== INFINITE SCROLL FEED (like FB / YouTube) ========== -->
+    <div class="space-y-5">
+
+      <!-- GIST CARD 1 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-amber-700/20 flex items-center justify-center text-amber-800 font-bold text-sm flex-shrink-0">MA</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Mary Anderson</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 2h ago</span>
+              <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-medium">🔥 gist</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">🇳🇬 Nigeria’s Afrobeats takes over global charts — again</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              From Burna Boy to Tems, African sounds are dominating. The new wave of amapiano and Afropop is unstoppable. 
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 1.2k</span>
+              <span><i class="far fa-comment mr-1"></i> 89</span>
+              <span><i class="far fa-share-square mr-1"></i> 34</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIST CARD 2 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-700/20 flex items-center justify-center text-emerald-800 font-bold text-sm flex-shrink-0">KO</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Kofi Osei</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 5h ago</span>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-medium">📰 politics</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">🇬🇭 Ghana’s new free-SHS policy: what you need to know</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              The government expands access to secondary education. Parents and students react to the new curriculum changes.
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 845</span>
+              <span><i class="far fa-comment mr-1"></i> 203</span>
+              <span><i class="far fa-share-square mr-1"></i> 67</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIST CARD 3 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-purple-700/20 flex items-center justify-center text-purple-800 font-bold text-sm flex-shrink-0">ZA</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Zara Ahmed</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 8h ago</span>
+              <span class="bg-purple-100 text-purple-800 text-[10px] px-2 py-0.5 rounded-full font-medium">💡 tech</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">🇰🇪 Kenyan startup builds solar-powered internet hubs</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              Rural areas get connected with affordable, renewable energy. The future of connectivity in Africa is green.
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 2.1k</span>
+              <span><i class="far fa-comment mr-1"></i> 142</span>
+              <span><i class="far fa-share-square mr-1"></i> 88</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIST CARD 4 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose-700/20 flex items-center justify-center text-rose-800 font-bold text-sm flex-shrink-0">TA</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Temi Adebayo</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 12h ago</span>
+              <span class="bg-rose-100 text-rose-800 text-[10px] px-2 py-0.5 rounded-full font-medium">🎬 culture</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">🎥 Nollywood’s biggest box office hit of the decade</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              The movie "Lagos Love" breaks records across West Africa. Fans celebrate the rise of authentic storytelling.
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 3.4k</span>
+              <span><i class="far fa-comment mr-1"></i> 312</span>
+              <span><i class="far fa-share-square mr-1"></i> 104</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIST CARD 5 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-sky-700/20 flex items-center justify-center text-sky-800 font-bold text-sm flex-shrink-0">MA</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Mary Anderson</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 1d ago</span>
+              <span class="bg-sky-100 text-sky-800 text-[10px] px-2 py-0.5 rounded-full font-medium">✍️ opinion</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">Why African fashion is taking over the world</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              From Ankara to Kente, designers are redefining luxury. The global stage is finally paying attention.
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 945</span>
+              <span><i class="far fa-comment mr-1"></i> 78</span>
+              <span><i class="far fa-share-square mr-1"></i> 45</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIST CARD 6 -->
+      <article class="gist-card bg-white rounded-2xl shadow-sm p-5 sm:p-6 transition-all">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-full bg-orange-700/20 flex items-center justify-center text-orange-800 font-bold text-sm flex-shrink-0">DK</div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-gray-800">Dikeledi K.</span>
+              <span class="byline text-xs"><i class="far fa-clock mr-1"></i> 2d ago</span>
+              <span class="bg-orange-100 text-orange-800 text-[10px] px-2 py-0.5 rounded-full font-medium">🌍 travel</span>
+            </div>
+            <h2 class="headline-xl text-xl sm:text-2xl mt-1 text-gray-900 leading-tight">🇿🇦 Cape Town’s hidden gems: local guide</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2 leading-relaxed">
+              Beyond Table Mountain — discover the best food markets, beaches, and art galleries in the Mother City.
+              <span class="text-amber-700 font-medium">Read more →</span>
+            </p>
+            <div class="reaction-bar flex items-center gap-4 mt-4 text-sm text-gray-500 border-t border-gray-100 pt-3">
+              <span><i class="far fa-heart mr-1"></i> 632</span>
+              <span><i class="far fa-comment mr-1"></i> 54</span>
+              <span><i class="far fa-share-square mr-1"></i> 29</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========== LOAD MORE / "endless" indicator ========== -->
+      <div class="text-center py-6 text-gray-400 text-sm flex items-center justify-center gap-2">
+        <span class="w-8 h-0.5 bg-gray-300 inline-block"></span>
+        <span><i class="fas fa-chevron-down fa-xs"></i> keep scrolling · more gists loading <i class="fas fa-chevron-down fa-xs"></i></span>
+        <span class="w-8 h-0.5 bg-gray-300 inline-block"></span>
+      </div>
+
+      <!-- footer note -->
+      <div class="bg-white/30 backdrop-blur-sm rounded-xl p-3 text-center text-xs text-gray-500 border border-white/40">
+        <i class="fas fa-code mr-1"></i> built for Mary Anderson · "AFRICAN GIST" · UI inspired by YabaLeftOnline
+      </div>
+
+    </div> <!-- end feed -->
+  </div> <!-- end container -->
+
+  <!-- tiny mentor note -->
+  <div class="max-w-3xl mx-auto px-4 pb-6 text-[10px] text-gray-400 flex justify-between">
+    <span>✨ mentor: Mary Anderson · keep blogging!</span>
+    <span><i class="far fa-comment-dots"></i> ask me anything</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--  MENTOR COMMENTS (for Mary)                                   -->
+  <!--                                                              -->
+  <!--  ✅ DATE ADDED: Tuesday, June 23rd 2026 appears boldly at    -->
+  <!--     the top, inside a glass‑morphism badge with calendar icon-->
+  <!--                                                              -->
+  <!--  ✅ SINGLE PAGE / INFINITE SCROLL: just keep adding          -->
+  <!--     <article class="gist-card"> blocks – they stack down     -->
+  <!--     like Facebook/YouTube.                                   -->
+  <!--                                                              -->
+  <!--  ✅ HERO: your profile pic is imposed – replace the <img>   -->
+  <!--     src with your actual photo (e.g. "mary.jpg")            -->
+  <!--                                                              -->
+  <!--  ✅ UI/UX: YabaLeftOnline inspired – cards, reactions,       -->
+  <!--     category chips, clean typography.                        -->
+  <!--                                                              -->
+  <!--  ✅ DOWNLOAD: save this file as index.html and open in      -->
+  <!--     Visual Studio Code – use Live Server to preview.         -->
+  <!--                                                              -->
+  <!--  💬 you're doing amazing! – your mentor, Mary.               -->
+  <!-- ============================================================ -->
+
+</body>
+</html>
